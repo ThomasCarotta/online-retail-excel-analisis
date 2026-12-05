@@ -23,7 +23,7 @@ Se limpiaron y combinaron dos años de transacciones (dic-2009 a dic-2011) para 
 - **Contenido:** 1.067.371 filas en dos hojas (2009-2010 y 2010-2011) con 8 columnas: Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID y Country.
 - **Moneda:** libras esterlinas (£), según la documentación del dataset.
 
-El dataset original no se incluye en este repositorio por su tamaño. Se puede descargar desde el enlace anterior.
+El dataset original se incluye en este repositorio (`online_retail_II.xlsx`) sin modificaciones. Fuente, autor y licencia en el enlace de arriba (según UCI, CC BY 4.0, con atribución al autor).
 
 ## Herramientas
 
@@ -93,9 +93,10 @@ Son hipótesis basadas en los datos analizados, no certezas.
 
 ```
 ├── README.md
-├── online_retail_II_analisis.xlsx   # Libro con Analisis, Dashboard, Conclusiones y Notas
-├── online_retail_II.txt             # Registro de calidad de datos y decisiones
-└── dashboard.png                    # Captura del dashboard
+├── proyecto_Online_retail.xlsx   # Libro con Analisis, Dashboard, Conclusiones y Notas
+├── online_retail_II.xlsx         # Dataset original, sin modificar
+├── online_retail_II.txt          # Registro de calidad de datos y decisiones
+└── dashboard.png                 # Captura del dashboard
 ```
 
 ## Cómo reproducirlo
