@@ -1,0 +1,145 @@
+online_retail_II:
+
+Años 2009-2010:
+- 525461 entradas en total
+- 6865 entradas duplicadas
+
+Columnas:
+Invoice: 
+- 0 filas vacías 
+- 525461 filas en total
+- 10206 filas de cancelación, de 4592 facturas.
+- 28816 facturas distintas
+
+StockCode: 
+- 0 filas vacías
+
+| Tipo | Código (ejemplo) | Descripción | Cantidad de filas |
+| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 522554 filas
+| Envío | `POST`, `DOT`, `C2` | Gastos de envío. | 1739 filas
+| Descuento | `D` | Descuento aplicado. | 100 filas
+| Cargo bancario | `BANK CHARGES` | Comisión bancaria. | 65 filas
+| Ajuste | `ADJUST`, `M`, `B` | Ajuste interno, entrada manual o deuda incobrable. | 920 filas
+| Prueba | `TEST001` | Registro de prueba del sistema. | 17 filas
+| Vale de regalo | `gift_0001_20` | Venta de un vale de regalo. | 66 filas
+
+Descripción: 
+- 2928 filas vacías
+
+Quantity: 
+- 0 filas vacías 
+- Posee 12326 filas negativas
+
+InvoiceDate: 
+- 0 filas vacías
+- Fecha mínima: 1/12/2009 07:45:00
+- Fecha máxima: 9/12/2010 20:01:00
+
+Price: 
+- 0 filas vacías
+- 3687 filas con valor 0
+- 3 filas con valor negativo
+
+Customer ID: 
+- 107927 filas vacías
+
+Country: 
+- 0 filas vacías
+
+Observaciones:
+- 2928 entradas con precio 0 y sin descripción
+- 3656 entradas con precio 0 y sin Customer ID
+- Facturas A506401, A516228 y A528059 tienen precio negativo, StockCode B, motivo adjunto en la descripción "Adjust bad debt"
+
+| Problema | Filas | Decisión |
+| Cancelaciones (Invoice con C) | 10.206 (4.592 facturas) | Clasificar con Estado_Factura (Venta o Cancelación), no borrar |
+| Cantidades negativas | 12.326 | Se resuelven con Estado_Factura y Tipo_Linea |
+| Description vacía | 2.928 | Dejar marcada; no usarla para clasificar |
+| Price = 0 | 3.687 | Marcar con una columna Precio_Cero |
+| Price negativo | 3 | Clasificar como Ajuste; excluir de ventas y productos |
+| Customer ID vacío | 107.927 | No borrar; marcar Cliente_Identificado = No y excluir en análisis de clientes |
+| Duplicados | 6.865 | Mantenerlos: No hay ID de línea; no se puede confirmar que sean errores. Impacto estimado: ~1 % de las filas. |
+
+Años 2010-2011:
+- 541910 entradas en total
+- 5268 entradas duplicadas
+
+Columnas:
+Invoice:
+- 0 filas vacías
+- 541910 filas en total
+- 9288 filas de cancelación, de 3836 facturas
+- 25900 facturas distintas
+
+StockCode: 
+- 0 filas vacías
+
+| Tipo | Código (ejemplo) | Descripción | Cantidad de filas |
+| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 538981 filas
+| Envío | `POST`, `DOT`, `C2` | Gastos de envío. | 2111 filas
+| Descuento | `D` | Descuento aplicado. | 77 filas
+| Cargo bancario | `BANK CHARGES` | Comisión bancaria. | 37 filas
+| Ajuste | `ADJUST`, `M`, `B` | Ajuste interno, entrada manual o deuda incobrable. | 573 filas
+| Prueba | `TEST001` | Registro de prueba del sistema. | 0 filas
+| Vale de regalo | `gift_0001_20` | Venta de un vale de regalo. | 34 filas
+| Comisión de Amazon | `AMAZONFEE` | Comisiones de Amazon. | 34 filas
+| Muestras | `S` | Muestras. | 63 filas
+
+Descripción: 
+- 1454 filas vacías 
+
+Quantity: 
+- 0 filas vacías 
+- 10624 filas negativas
+
+InvoiceDate: 
+- 0 filas vacías
+- Fecha mínima: 1/12/2010 08:26:00
+- Fecha máxima: 9/12/2011 12:50:00
+
+
+Price: 
+- 0 filas vacías
+- 2515 filas con valor 0
+- 2 filas con valor negativo
+
+Customer ID: 
+- 135080 filas vacías
+
+Country: 
+- 0 filas vacías
+
+Observaciones:
+- 1454 entradas con precio 0 y sin descripción
+- 2475 entradas con precio 0 y sin Customer ID
+- Facturas A563186 y A563187 tienen precio negativo, StockCode B, motivo adjunto en la descripción "Adjust bad debt"
+
+| Problema | Filas | Decisión |
+| Cancelaciones (Invoice con C) | 9.288 (3.836 facturas) | Clasificar con Estado_Factura (Venta o Cancelación), no borrar |
+| Cantidades negativas | 10.624 | Se resuelven con Estado_Factura y Tipo_Linea |
+| Description vacía | 1.454 | Dejar marcada; no usarla para clasificar |
+| Price = 0 | 2.515 | Marcar con una columna Precio_Cero |
+| Price negativo | 2 | Clasificar como Ajuste; excluir de ventas y productos |
+| Customer ID vacío | 135.080 | No borrar; marcar Cliente_Identificado = No y excluir en análisis de clientes |
+| Duplicados | 5.268 | Mantener: No hay ID de línea; no se puede confirmar que sean errores. Impacto estimado: ~1 % de las filas. |
+
+Solapamiento entre hojas:
+- Ambas hojas contienen datos del 1/12/2010 al 9/12/2010
+- Filas del período en 2009-2010: 22523
+- Filas del período en 2010-2011: 22523
+- Verificación: combinación anti izquierda y anti derecha sobre las 8 columnas originales, ambas con 0 filas (filas idénticas)
+- Decisión: eliminar de 2009-2010 las filas desde el 1/12/2010 al anexar, conservando la copia de 2010-2011
+
+Resultado final:
+- Consulta final: Ventas_Limpio
+- Filas totales: 1044848
+- Origen: 502938 (2009-2010, sin solapamiento) + 541910 (2010-2011)
+- Cargada al modelo de datos
+
+Decisiones de análisis:
+- Ingreso = Quantity × Price (columna Ingreso en Ventas_Limpio)
+- Ingreso neto: las cancelaciones se mantienen y restan (Quantity negativa)
+- Análisis de ventas filtrado por Tipo_Linea = Producto (excluye envíos, cargos, ajustes, descuentos, pruebas y vales)
+- Efecto del filtro: total sin filtrar 18909762,12; con filtro Producto 18823508,65 (diferencia 86253,47, ~0,46 %)
+- Análisis de clientes: excluir Cliente_Identificado = No
+- Limitaciones del período: dic-2009 y dic-2011 son meses parciales (el dataset termina el 9/12/2011); las comparaciones se hacen mes contra mismo mes, solo con meses completos
