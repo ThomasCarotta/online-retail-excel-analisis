@@ -106,4 +106,4 @@ Son hipótesis basadas en los datos analizados, no certezas.
 
 ## Autor
 
-[Tu nombre] · [LinkedIn] · [Correo]
+Thomas Carotta · https://www.linkedin.com/in/thomas-gabriel-carotta-822b6332b/ · thomasgabrielcarotta@outlook.com
