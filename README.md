@@ -10,10 +10,10 @@ Se limpiaron y combinaron dos años de transacciones (dic-2009 a dic-2011) para 
 
 **Hallazgos principales**
 
-1. **Ventas estables:** en los meses completos de octubre y noviembre, el ingreso creció ~2,3 % de 2010 a 2011.
+1. **Crecimiento moderado:** entre enero y septiembre, el ingreso de 2011 superó al de 2010 en ~2,7 %, con un recorrido desparejo por trimestre (-6,7 %, +1,0 % y +12,6 %).
 2. **Fuerte estacionalidad:** el cuarto trimestre de 2010 concentró ~35 % del ingreso anual.
-3. **Dependencia de un solo mercado:** el Reino Unido aporta el 85,3 % del ingreso.
-4. **Sin dependencia de clientes ni productos individuales:** el top 10 de clientes pesa 16,2 % y el top 10 de productos, 7,4 %.
+3. **Dependencia de un solo mercado:** el Reino Unido aporta el 85,5 % del ingreso.
+4. **Sin dependencia de clientes ni productos individuales:** el top 10 de clientes pesa 16,2 % del ingreso de clientes identificados y el top 10 de productos, 7,3 % del total.
 
 ## Dataset
 
@@ -53,7 +53,7 @@ Se analizó cada hoja por separado (filas vacías, duplicados, valores negativos
 ### 3. Reglas de análisis
 
 - **Ingreso neto:** las cancelaciones se mantienen y restan.
-- **Ventas:** solo `Tipo_Linea` = Producto (excluye envíos, cargos, ajustes, descuentos, pruebas y vales).
+- **Ventas:** solo `Tipo_Linea` = Producto (excluye envíos, cargos, ajustes, descuentos, muestras, pruebas y vales).
 - **Clientes:** solo `Cliente_Identificado` = Sí.
 - **Comparaciones:** solo períodos completos. Dic-2009 y dic-2011 son parciales (el dataset termina el 9/12/2011).
 
@@ -65,20 +65,20 @@ Tablas dinámicas de ingreso por período, país, cliente y producto, y un dashb
 
 | Dimensión | Resultado |
 |---|---|
-| Ingreso neto de productos | £18.823.508,65 |
-| Oct + nov 2011 vs 2010 | +2,3 % |
+| Ingreso neto de productos | £18.974.074,19 |
+| Ene-sep 2011 vs 2010 | +2,7 % |
 | Peso del T4 en 2010 | ~35 % del ingreso anual |
-| Reino Unido | 85,3 % del ingreso |
+| Reino Unido | 85,5 % del ingreso |
 | Top 5 países | 95 % del ingreso |
 | Top 10 clientes | 16,2 % del ingreso de clientes identificados |
-| Cliente principal | 3,5 % |
-| Top 10 productos | 7,4 % del ingreso |
+| Cliente principal | 3,5 % del ingreso de clientes identificados |
+| Top 10 productos | 7,3 % del ingreso |
 
 ## Recomendaciones
 
 1. **Preparar el cuarto trimestre:** anticipar stock, personal y campañas para octubre y noviembre.
 2. **Crecer fuera del Reino Unido:** Irlanda y Países Bajos ya venden bien; conviene revisar si se explican por pocos mayoristas y buscar clientes similares en otros países de Europa.
-3. **Mejorar el registro de clientes:** el 12,9 % del ingreso de productos no tiene Customer ID, lo que limita el análisis de retención y de clientes de mayor valor.
+3. **Mejorar el registro de clientes:** el 13,5 % del ingreso de productos no tiene Customer ID, lo que limita el análisis de retención y de clientes de mayor valor.
 
 Son hipótesis basadas en los datos analizados, no certezas.
 

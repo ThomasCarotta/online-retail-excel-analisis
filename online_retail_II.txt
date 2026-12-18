@@ -5,45 +5,47 @@ Años 2009-2010:
 - 6865 entradas duplicadas
 
 Columnas:
-Invoice: 
-- 0 filas vacías 
+Invoice:
+- 0 filas vacías
 - 525461 filas en total
 - 10206 filas de cancelación, de 4592 facturas.
 - 28816 facturas distintas
 
-StockCode: 
+StockCode:
 - 0 filas vacías
 
 | Tipo | Código (ejemplo) | Descripción | Cantidad de filas |
-| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 522554 filas
+| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 522504 filas
 | Envío | `POST`, `DOT`, `C2` | Gastos de envío. | 1739 filas
 | Descuento | `D` | Descuento aplicado. | 100 filas
 | Cargo bancario | `BANK CHARGES` | Comisión bancaria. | 65 filas
 | Ajuste | `ADJUST`, `M`, `B` | Ajuste interno, entrada manual o deuda incobrable. | 920 filas
 | Prueba | `TEST001` | Registro de prueba del sistema. | 17 filas
 | Vale de regalo | `gift_0001_20` | Venta de un vale de regalo. | 66 filas
+| Comisión de Amazon | `AMAZONFEE` | Comisiones de Amazon. | 9 filas
+| Muestras | `S` | Muestras. | 41 filas
 
-Descripción: 
+Descripción:
 - 2928 filas vacías
 
-Quantity: 
-- 0 filas vacías 
+Quantity:
+- 0 filas vacías
 - Posee 12326 filas negativas
 
-InvoiceDate: 
+InvoiceDate:
 - 0 filas vacías
 - Fecha mínima: 1/12/2009 07:45:00
 - Fecha máxima: 9/12/2010 20:01:00
 
-Price: 
+Price:
 - 0 filas vacías
 - 3687 filas con valor 0
 - 3 filas con valor negativo
 
-Customer ID: 
+Customer ID:
 - 107927 filas vacías
 
-Country: 
+Country:
 - 0 filas vacías
 
 Observaciones:
@@ -71,7 +73,7 @@ Invoice:
 - 9288 filas de cancelación, de 3836 facturas
 - 25900 facturas distintas
 
-StockCode: 
+StockCode:
 - 0 filas vacías
 
 | Tipo | Código (ejemplo) | Descripción | Cantidad de filas |
@@ -85,28 +87,28 @@ StockCode:
 | Comisión de Amazon | `AMAZONFEE` | Comisiones de Amazon. | 34 filas
 | Muestras | `S` | Muestras. | 63 filas
 
-Descripción: 
-- 1454 filas vacías 
+Descripción:
+- 1454 filas vacías
 
-Quantity: 
-- 0 filas vacías 
+Quantity:
+- 0 filas vacías
 - 10624 filas negativas
 
-InvoiceDate: 
+InvoiceDate:
 - 0 filas vacías
 - Fecha mínima: 1/12/2010 08:26:00
 - Fecha máxima: 9/12/2011 12:50:00
 
 
-Price: 
+Price:
 - 0 filas vacías
 - 2515 filas con valor 0
 - 2 filas con valor negativo
 
-Customer ID: 
+Customer ID:
 - 135080 filas vacías
 
-Country: 
+Country:
 - 0 filas vacías
 
 Observaciones:
@@ -139,7 +141,38 @@ Resultado final:
 Decisiones de análisis:
 - Ingreso = Quantity × Price (columna Ingreso en Ventas_Limpio)
 - Ingreso neto: las cancelaciones se mantienen y restan (Quantity negativa)
-- Análisis de ventas filtrado por Tipo_Linea = Producto (excluye envíos, cargos, ajustes, descuentos, pruebas y vales)
-- Efecto del filtro: total sin filtrar 18909762,12; con filtro Producto 18823508,65 (diferencia 86253,47, ~0,46 %)
+- Análisis de ventas filtrado por Tipo_Linea = Producto (excluye envíos, cargos, ajustes, descuentos, muestras, pruebas y vales)
+- Efecto del filtro: total sin filtrar 18909762,12; con filtro Producto 18974074,19. Las líneas que no son producto suman neto -64312,07 (~0,34 % del total).
 - Análisis de clientes: excluir Cliente_Identificado = No
 - Limitaciones del período: dic-2009 y dic-2011 son meses parciales (el dataset termina el 9/12/2011); las comparaciones se hacen mes contra mismo mes, solo con meses completos
+
+Observaciones del Excel:
+
+Ingreso por año (solo Producto, neto de cancelaciones):
+- Total Producto: 18974074,19
+- 2009 (solo diciembre): 781541,69
+- 2010: 9168080,95
+- 2011 (hasta el 9/12): 9024451,54
+- El Q4 de 2010 concentra el 35,3 % del ingreso anual (3233353,35 de 9168080,95).
+- Q1-Q3 de 2011 vs Q1-Q3 de 2010: 6094466,78 vs 5934727,60 (+2,7 %). Por trimestre: Q1 -6,7 %, Q2 +1,0 %, Q3 +12,6 %.
+- El Q4 de 2011 está incompleto, por lo que no se compara contra el Q4 de 2010.
+- Oct + nov: 2010 = 2473026,89 (27,0 % del año); 2011 = 2489718,69 (+0,7 %).
+- Octubre y noviembre son los dos meses más fuertes en ambos años.
+
+Ingreso por país:
+- Reino Unido: 16213893,97 (85,5 % del total).
+- Top 5 (Reino Unido, EIRE, Países Bajos, Alemania, Francia): 95,0 %.
+- EIRE 3,2 %, Países Bajos 2,9 %, Alemania 2,0 %, Francia 1,5 %.
+- 43 países; Nigeria tiene ingreso neto negativo (-34,48).
+
+Ingreso por cliente:
+- Clientes identificados: 16404692,37 (86,5 % del total).
+- Sin Customer ID: 2569381,82 (13,5 % del total).
+- Top 10 clientes: 2660456,26 = 16,2 % de lo identificado (14,0 % del total).
+- Cliente 18102: 578408,64 = 3,5 % de lo identificado.
+- 5876 clientes; 34 con ingreso neto negativo.
+
+Ingreso por producto:
+- Top 10 productos: 1391807,25 = 7,3 % del total.
+- REGENCY CAKESTAND 3 TIER: 314513,47 (1,7 %); WHITE HANGING HEART T-LIGHT HOLDER: 251944,32 (1,3 %).
+- 5639 productos; 26 con ingreso neto negativo (suman -9582,41).
