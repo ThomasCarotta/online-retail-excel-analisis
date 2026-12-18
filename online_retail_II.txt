@@ -77,11 +77,11 @@ StockCode:
 - 0 filas vacías
 
 | Tipo | Código (ejemplo) | Descripción | Cantidad de filas |
-| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 538981 filas
+| Producto | `85048`, `DCGS0072`, `85123A` | Artículo real. La letra final indica una variante. | 538980 filas
 | Envío | `POST`, `DOT`, `C2` | Gastos de envío. | 2111 filas
 | Descuento | `D` | Descuento aplicado. | 77 filas
 | Cargo bancario | `BANK CHARGES` | Comisión bancaria. | 37 filas
-| Ajuste | `ADJUST`, `M`, `B` | Ajuste interno, entrada manual o deuda incobrable. | 573 filas
+| Ajuste | `ADJUST`, `M`, `B` | Ajuste interno, entrada manual o deuda incobrable. | 574 filas
 | Prueba | `TEST001` | Registro de prueba del sistema. | 0 filas
 | Vale de regalo | `gift_0001_20` | Venta de un vale de regalo. | 34 filas
 | Comisión de Amazon | `AMAZONFEE` | Comisiones de Amazon. | 34 filas
@@ -114,7 +114,7 @@ Country:
 Observaciones:
 - 1454 entradas con precio 0 y sin descripción
 - 2475 entradas con precio 0 y sin Customer ID
-- Facturas A563186 y A563187 tienen precio negativo, StockCode B, motivo adjunto en la descripción "Adjust bad debt"
+- Facturas A563185, A563186 y A563187 tienen StockCode B y motivo "Adjust bad debt": A563185 con precio positivo (11062,06) y A563186 y A563187 con precio negativo (-11062,06 cada una)
 
 | Problema | Filas | Decisión |
 | Cancelaciones (Invoice con C) | 9.288 (3.836 facturas) | Clasificar con Estado_Factura (Venta o Cancelación), no borrar |
